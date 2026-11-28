@@ -12,7 +12,7 @@
 const crypto = require("crypto");
 const kvStore = require("../lib/kv");
 const { jakartaTodayISO } = require("../lib/waktu");
-const { rankDariRoles, jumlahRankAktif } = require("../lib/pangkat");
+const { DEFAULT_ROLE_ID, rankDariRoles, jumlahRankAktif } = require("../lib/pangkat");
 const { sessionCookie } = require("../lib/auth");
 const dc = require("../lib/discordauth");
 const { notifyAnggotaBaru } = require("../lib/discord");
@@ -71,6 +71,10 @@ module.exports = async (req, res) => {
     if (!member) {
       res.setHeader("Set-Cookie", bersihState);
       return redirectErr(res, "Akun Discord kamu belum bergabung di server Kepolisian Nexotis.");
+    }
+    if (DEFAULT_ROLE_ID && !(member.roles || []).map(String).includes(DEFAULT_ROLE_ID)) {
+      res.setHeader("Set-Cookie", bersihState);
+      return redirectErr(res, "Kamu belum punya role Kepolisian di Discord, jadi belum bisa masuk.");
     }
     const rank = rankDariRoles(member.roles);
     if (!rank) {

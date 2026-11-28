@@ -13,8 +13,8 @@ Discord → User Settings → Advanced → aktifkan **Developer Mode**.
 - **Guild ID**: klik kanan ikon server → Copy Server ID.
 - **Role ID**: Server Settings → Roles → klik kanan role → Copy Role ID.
 
-## 3. Isi rank di `lib/pangkat.js`
-Isi `roleId` tiap pangkat (urutan atas = pangkat tertinggi). Tambah/hapus baris bebas.
+## 3. Rank di `lib/pangkat.js`
+Sudah terisi 24 rank + `DEFAULT_ROLE_ID` (role dasar kepolisian). Cek nama pangkat & flag `hc`. Isi/ubah `roleId` tiap pangkat (urutan atas = pangkat tertinggi). Tambah/hapus baris bebas.
 `hc: true` = otomatis jadi High Command. Gaji per pangkat juga diatur di file ini.
 
 ## 4. Environment Variables di Vercel
