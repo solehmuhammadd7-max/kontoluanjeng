@@ -72,7 +72,7 @@
           <button type="button" class="filter-btn" data-cat="7"><span class="swatch"></span>Pasal G</button>
           <button type="button" class="filter-btn" data-cat="8"><span class="swatch"></span>Pasal H</button>
         </div>
-        <div id="pasal-picker" style="max-height:260px;overflow-y:auto;border:1px solid var(--border);border-radius:10px;padding:10px"></div>
+        <div id="pasal-picker" style="max-height:260px;overflow-y:auto;border:1px solid var(--border);border-radius:3px;padding:10px"></div>
       </div>
 
       <div class="kalkulator-summary">
@@ -81,7 +81,7 @@
 
       <h3 style="font-size:13px;color:var(--red);margin:16px 0 8px">Foto KTP Tersangka</h3>
       <div class="form-group">
-        <div id="ktp-dropzone" style="border:2px dashed var(--border);border-radius:10px;padding:20px;text-align:center;cursor:pointer;">
+        <div id="ktp-dropzone" style="border:2px dashed var(--border);border-radius:3px;padding:20px;text-align:center;cursor:pointer;">
           <div class="dz-wrap"><svg class="dz-ico" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V5M7.5 9.5L12 5l4.5 4.5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></div>
           <div style="font-size:12px;color:var(--muted)">Klik untuk pilih atau CTRL+V buat paste foto KTP (maks. 2)</div>
           <input type="file" id="ktp-input" accept="image/*" multiple style="display:none">
@@ -287,7 +287,7 @@
       const el = document.getElementById("ktp-preview");
       el.innerHTML = ktpList.map((src, i) => `
         <div style="position:relative">
-          <img src="${src}" style="width:90px;height:60px;object-fit:cover;border-radius:8px;border:1px solid var(--border)">
+          <img src="${src}" style="width:90px;height:60px;object-fit:cover;border-radius:3px;border:1px solid var(--border)">
           <button type="button" onclick="removeKtp(${i})" style="position:absolute;top:-6px;right:-6px;background:#b91c1c;color:#fff;border:none;border-radius:50%;width:20px;height:20px;font-size:11px;cursor:pointer;line-height:1;">×</button>
         </div>`).join("");
     }
@@ -455,7 +455,7 @@
     function lihatDetail(id) {
       const a = allArrests.find((x) => x.id === id);
       if (!a) return;
-      const foto = (a.fotoKtp || []).map((src) => `<img src="${src}" style="width:100%;max-width:260px;border-radius:8px;border:1px solid var(--border);margin-top:6px">`).join("");
+      const foto = (a.fotoKtp || []).map((src) => `<img src="${src}" style="width:100%;max-width:260px;border-radius:3px;border:1px solid var(--border);margin-top:6px">`).join("");
       document.getElementById("detail-body").innerHTML = `
         <div><strong>Tanggal:</strong> ${fmtTanggalWaktu(a.tanggal)}</div>
         <h3 style="font-size:12px;color:var(--red);margin:12px 0 4px">Petugas</h3>
@@ -529,6 +529,6 @@
       refreshArrestList();
     })();
   </script>
-<script src="natal.js?v=2" defer></script>
+<script src="natal.js?v=3" defer></script>
 </body>
 </html>

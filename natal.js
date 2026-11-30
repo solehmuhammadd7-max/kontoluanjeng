@@ -21,7 +21,7 @@
 
   /* ---------- CSS ---------- */
   var css = [
-    ":root{--bg:#fbf4e6;--ink:#2b1a14;--border:#e4d3b3;--border-strong:#2b1a14;--red:#b3262e;--red-light:#d9534f;--rose-deep:#8e1c24;--pink-soft:#f6e3d2;--text:#33241c;--muted:#7a6454;--faint:#a89683;--green:#1e5a3c;--gold:#c79a2e}",
+    ":root{--bg:#fbf4e6;--ink:#2b1a14;--border:#e4d3b3;--border-strong:#2b1a14;--red:#b3262e;--red-light:#d9534f;--rose-deep:#8e1c24;--pink-soft:#f6e3d2;--text:#33241c;--muted:#7a6454;--faint:#a89683;--green:#1e5a3c;--gold:#c79a2e;--paper:#fffaf0;--tint:#f1e4cb;--tint-2:#dfc9a2;--line-strong:#cdb58c;--sb-bg:#2a1712;--sb-text:#eadcc3;--sb-dim:#a8957c}",
     "body::selection{background:var(--green)}",
     ".nt-lights{position:fixed;top:0;left:0;right:0;height:26px;z-index:60;pointer-events:none;display:flex;justify-content:space-around;overflow:hidden;background:linear-gradient(#0000,#0000)}",
     ".nt-lights::before{content:'';position:absolute;left:-2%;right:-2%;top:-14px;height:24px;border-bottom:2px solid #3b2a20;border-radius:0 0 50% 50%/0 0 100% 100%}",
