@@ -94,7 +94,7 @@ function effectiveMulai(periodeMulai, bergabung) {
   return periodeMulai;
 }
 
-const MARQUEE_TEXT = "Selamat datang di Website LSPD roleplaying, Tolong ketika ingin laporan arrest record atau duty, dll.. isi yang benar ya temen-temen..";
+const MARQUEE_TEXT = "Selamat datang di Website LSPD Averon, Tolong ketika ingin laporan arrest record atau duty, dll.. isi yang benar ya temen-temen..";
 
 const NAV_ICONS = {
   dashboard: '<path d="M3 3h7v9H3zM14 3h7v5h-7zM14 12h7v9h-7zM3 16h7v5H3z"/>',
