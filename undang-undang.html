@@ -6,8 +6,9 @@
 <title>Undang-Undang - Kepolisian Nexotis</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<script src="tema.js"></script>
 </head>
 <body>
   <div id="navbar-mount"></div>
@@ -52,13 +53,8 @@
 
   <script src="app.js"></script>
   <script>
-    // ====== Data Pasal ======
-    // GANTI ISI ARRAY INI dengan pasal asli fraksi kamu (dari
-    // nexotispolice.infinityfreeapp.com). Formatnya per baris:
-    // { kategori: <1-8, sesuai filter di atas>, kode: "A1", pelanggaran, denda (angka, tanpa "$"), hukuman (teks), deskripsi }
-    // Kolom "denda" angka murni (contoh 200, bukan "$200") supaya kalkulator bisa jumlahin otomatis.
     const PASAL_DATA = [
-  // --- PASAL A - LALU LINTAS ---
+
   { kategori: 1, kode: "A01", pelanggaran: "Berkendara tidak memiliki SIM", denda: 10000, hukuman: "0 Bulan", deskripsi: "Penyitaan kendaraan: 1" },
   { kategori: 1, kode: "A02", pelanggaran: "Berkendara Secara Ugal-Ugalan", denda: 12000, hukuman: "0 Bulan", deskripsi: "Penyitaan kendaraan: 1" },
   { kategori: 1, kode: "A03", pelanggaran: "Parkir Sembarangan", denda: 15000, hukuman: "0 Bulan", deskripsi: "Penyitaan kendaraan: 1" },
@@ -79,7 +75,6 @@
   { kategori: 1, kode: "A18", pelanggaran: "Tidak menggunakan sabuk pengaman", denda: 15000, hukuman: "0 Bulan", deskripsi: "Penyitaan kendaraan: 0" },
   { kategori: 1, kode: "A19", pelanggaran: "Melanggar lampu lalu lintas", denda: 10500, hukuman: "0 Bulan", deskripsi: "Penyitaan kendaraan: 1" },
 
-  // --- PASAL B - PELANGGARAN UMUM ---
   { kategori: 2, kode: "B01", pelanggaran: "Kekerasan Ringan", denda: 25000, hukuman: "10 Bulan", deskripsi: "Pelanggaran Umum" },
   { kategori: 2, kode: "B02", pelanggaran: "Meludah Sembarangan", denda: 10500, hukuman: "5 Bulan", deskripsi: "Pelanggaran Umum" },
   { kategori: 2, kode: "B03", pelanggaran: "Buang air sembarangan", denda: 11000, hukuman: "5 Bulan", deskripsi: "Pelanggaran Umum" },
@@ -107,7 +102,6 @@
   { kategori: 2, kode: "B25", pelanggaran: "Tindakan asusila di tempat umum", denda: 95000, hukuman: "12 Bulan", deskripsi: "Pelanggaran Umum" },
   { kategori: 2, kode: "B26", pelanggaran: "Mencoba melarikan diri", denda: 19500, hukuman: "10 Bulan", deskripsi: "Pelanggaran Umum" },
 
-  // --- PASAL C - KEJAHATAN PROPERTI ---
   { kategori: 3, kode: "C01", pelanggaran: "Memasuki properti pribadi tanpa izin", denda: 13000, hukuman: "0 Bulan", deskripsi: "Kejahatan Properti" },
   { kategori: 3, kode: "C02", pelanggaran: "Memasuki properti pemerintah tanpa izin", denda: 15000, hukuman: "0 Bulan", deskripsi: "Kejahatan Properti" },
   { kategori: 3, kode: "C03", pelanggaran: "Merusak properti pribadi/pemerintah", denda: 35000, hukuman: "0 Bulan", deskripsi: "Kejahatan Properti" },
@@ -119,7 +113,6 @@
   { kategori: 3, kode: "C09", pelanggaran: "Mengganggu properti bersama", denda: 27000, hukuman: "12 Bulan", deskripsi: "Kejahatan Properti" },
   { kategori: 3, kode: "C10", pelanggaran: "Mengubah fungsi properti tanpa izin", denda: 50000, hukuman: "0 Bulan", deskripsi: "Kejahatan Properti" },
 
-  // --- PASAL D - NARKOTIKA ---
   { kategori: 4, kode: "D01", pelanggaran: "Berada ditempat narkotika", denda: 20000, hukuman: "15 Bulan", deskripsi: "Tindak Pidana Narkotika" },
   { kategori: 4, kode: "D02", pelanggaran: "Pembuatan narkotika", denda: 70000, hukuman: "20 Bulan", deskripsi: "Tindak Pidana Narkotika" },
   { kategori: 4, kode: "D03", pelanggaran: "Menjual/distribusi narkotika", denda: 80000, hukuman: "30 Bulan", deskripsi: "Tindak Pidana Narkotika" },
@@ -137,7 +130,6 @@
   { kategori: 4, kode: "D11", pelanggaran: "Kepemilikan Sabu", denda: 10000, hukuman: "13 Bulan", deskripsi: "Tindak Pidana Narkotika" },
   { kategori: 4, kode: "D12", pelanggaran: "Narkotika di bagasi kendaraan", denda: 15000, hukuman: "13 Bulan", deskripsi: "Tindak Pidana Narkotika" },
 
-  // --- PASAL E - SENJATA & BARANG ILEGAL ---
   { kategori: 5, kode: "E01", pelanggaran: "Senjata tajam / tumpul", denda: 60000, hukuman: "10 Bulan", deskripsi: "Kepemilikan barang ilegal" },
   { kategori: 5, kode: "E02-1", pelanggaran: "Senpi ilegal (FIRST CLASS)", denda: 65000, hukuman: "12 Bulan", deskripsi: "Kepemilikan barang ilegal" },
   { kategori: 5, kode: "E02-2", pelanggaran: "Senpi ilegal (SECOND CLASS)", denda: 75000, hukuman: "15 Bulan", deskripsi: "Kepemilikan barang ilegal" },
@@ -151,7 +143,6 @@
   { kategori: 5, kode: "E11", pelanggaran: "Uang Merah (100k-200k)", denda: 40000, hukuman: "30 Bulan", deskripsi: "Kepemilikan uang ilegal" },
   { kategori: 5, kode: "E12", pelanggaran: "Barang tindakan kriminal", denda: 15000, hukuman: "15 Bulan", deskripsi: "Kepemilikan barang ilegal" },
 
-  // --- PASAL F - KEJAHATAN BERAT ---
   { kategori: 6, kode: "F01", pelanggaran: "Pembegalan", denda: 50000, hukuman: "15 Bulan", deskripsi: "Tindak Kejahatan Berat" },
   { kategori: 6, kode: "F02", pelanggaran: "Perampokan Warung", denda: 55000, hukuman: "17 Bulan", deskripsi: "Tindak Kejahatan Berat" },
   { kategori: 6, kode: "F03", pelanggaran: "Pencurian Mobil", denda: 40000, hukuman: "12 Bulan", deskripsi: "Tindak Kejahatan Berat" },
@@ -164,14 +155,12 @@
   { kategori: 6, kode: "F15", pelanggaran: "Perampokan Bank Flecca", denda: 25000, hukuman: "30 Bulan", deskripsi: "Tindak Kejahatan Berat" },
   { kategori: 6, kode: "F16", pelanggaran: "Penembakan warga/polisi", denda: 35000, hukuman: "40 Bulan", deskripsi: "Tindak Kejahatan Berat" },
 
-  // --- PASAL G - FINANSIAL ---
   { kategori: 7, kode: "G01", pelanggaran: "Pencucian uang", denda: 100000, hukuman: "20 Bulan", deskripsi: "Kejahatan Finansial" },
   { kategori: 7, kode: "G02", pelanggaran: "Penipuan bisnis", denda: 20000, hukuman: "15 Bulan", deskripsi: "Kejahatan Finansial" },
   { kategori: 7, kode: "G03", pelanggaran: "Pemalsuan dokumen keuangan", denda: 15000, hukuman: "18 Bulan", deskripsi: "Kejahatan Finansial" },
   { kategori: 7, kode: "G04", pelanggaran: "Penghindaran pajak", denda: 13000, hukuman: "12 Bulan", deskripsi: "Kejahatan Finansial" },
   { kategori: 7, kode: "G06", pelanggaran: "Penyelundupan barang", denda: 45000, hukuman: "20 Bulan", deskripsi: "Kejahatan Finansial" },
 
-  // --- PASAL H - PELANGGARAN PERILAKU ---
   { kategori: 8, kode: "H01", pelanggaran: "Membahayakan Diri Sendiri", denda: 30000, hukuman: "5 Bulan", deskripsi: "Pelanggaran Perilaku" },
   { kategori: 8, kode: "H03", pelanggaran: "Penyerangan Tanpa Motif Jelas", denda: 85000, hukuman: "15 Bulan", deskripsi: "Pelanggaran Perilaku" },
   { kategori: 8, kode: "H04", pelanggaran: "Kendaraan sebagai Senjata", denda: 95000, hukuman: "12 Bulan", deskripsi: "Pelanggaran Perilaku" },
@@ -220,7 +209,6 @@
       btn.addEventListener("click", () => applyFilter(btn.dataset.cat));
     });
 
-    // ====== Kalkulator ======
     const pasalTerpilih = new Set();
 
     function toggleFasal(kode, checked) {
@@ -263,7 +251,7 @@
       renderPasalSections();
       renderKalkulator();
     })();
-  </script>
-<script src="natal.js?v=3" defer></script>
+</script>
+<script src="natal.js?v=4" defer></script>
 </body>
 </html>

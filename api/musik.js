@@ -1,8 +1,6 @@
 const kvStore = require("../lib/kv");
 const { getUserFromReq } = require("../lib/auth");
 
-// GET  : siapa saja (anggota/warga) boleh baca setelan musik supaya bisa ikut mendengarkan.
-// POST : khusus High Command — ubah URL, volume, nyala/mati untuk semua user.
 module.exports = async (req, res) => {
   res.setHeader("Cache-Control", "no-store");
   if (req.method === "GET") {

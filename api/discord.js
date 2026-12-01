@@ -1,14 +1,8 @@
-// Endpoint Arrest Record. Satu file numpang 4 method biar nggak nambah
-// jumlah serverless function (Vercel Hobby limit 12):
-//   GET    -> daftar arrest record (semua anggota boleh lihat)
-//   POST   -> submit BAP baru (semua anggota boleh bikin)
-//   PATCH  -> edit arrest record (KHUSUS High Command), pakai ?id=xxx
-//   DELETE -> hapus arrest record (KHUSUS High Command), pakai ?id=xxx
 const crypto = require("crypto");
 const kvStore = require("../lib/kv");
 const { getUserFromReq } = require("../lib/auth");
 
-const MAX_ARRESTS_DISIMPAN = 500; // biar Redis nggak bengkak nggak terbatas
+const MAX_ARRESTS_DISIMPAN = 500;
 
 async function kirimKeDiscord(arrest, fotoKtp) {
   const url = process.env.DISCORD_WEBHOOK_URL;
@@ -60,13 +54,11 @@ module.exports = async (req, res) => {
   const user = await getUserFromReq(req);
   if (!user) return res.status(401).json({ error: "Belum login." });
 
-  // ====== GET: daftar arrest record ======
   if (req.method === "GET") {
     const arrests = await kvStore.getArrests();
     return res.json({ arrests: arrests.slice(0, MAX_ARRESTS_DISIMPAN) });
   }
 
-  // ====== POST: submit BAP baru ======
   if (req.method === "POST") {
     const {
       namaPetugas, umurPetugas, divisiPetugas,
@@ -81,25 +73,22 @@ module.exports = async (req, res) => {
     const arrest = {
       id: crypto.randomBytes(8).toString("hex"),
       tanggal: new Date().toISOString(),
-      // Data petugas — dari form (bukan cuma username akun), pangkat tetap
-      // diambil dari akun yang login (nggak bisa diisi manual/dipalsu).
+
       dibuatOlehUserId: user.id,
       namaPetugas: namaPetugas ? String(namaPetugas).slice(0, 100) : user.username,
       umurPetugas: umurPetugas ? String(umurPetugas).slice(0, 10) : "",
       divisiPetugas: divisiPetugas ? String(divisiPetugas).slice(0, 100) : "",
       pangkatPetugas: user.pangkat || "-",
-      // Data tersangka
+
       namaTersangka: String(namaTersangka).slice(0, 150),
       umurTersangka: umurTersangka ? String(umurTersangka).slice(0, 10) : "",
       ciriTersangka: ciriTersangka ? String(ciriTersangka).slice(0, 500) : "",
       lokasi: lokasi ? String(lokasi).slice(0, 200) : "",
-      // Kasus
+
       kronologi: String(kronologi).slice(0, 1000),
       pasalDipilih: Array.isArray(pasalDipilih) ? pasalDipilih.slice(0, 20) : [],
       totalDenda: totalDenda ? String(totalDenda) : "-",
-      // Foto KTP DISIMPAN (beda dari sebelumnya) karena ini bukti utama
-      // identitas tersangka yang perlu dilihat lagi lewat "Lihat Detail" —
-      // dibatasi maks 2 gambar & sudah dikompres dari sisi client.
+
       fotoKtp: Array.isArray(fotoKtp) ? fotoKtp.slice(0, 2) : [],
     };
 
@@ -116,7 +105,6 @@ module.exports = async (req, res) => {
     return res.json({ ok: true, arrest });
   }
 
-  // ====== PATCH & DELETE: khusus High Command ======
   if (req.method === "PATCH" || req.method === "DELETE") {
     if (!user.isHighCommand) return res.status(403).json({ error: "Cuma High Command yang bisa edit/hapus arrest record." });
 
@@ -133,7 +121,6 @@ module.exports = async (req, res) => {
       return res.json({ ok: true });
     }
 
-    // PATCH — HC boleh ubah field apa pun kecuali id/tanggal/dibuatOlehUserId
     const body = req.body || {};
     const editable = [
       "namaPetugas", "umurPetugas", "divisiPetugas", "pangkatPetugas",

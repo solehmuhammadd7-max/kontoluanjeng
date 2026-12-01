@@ -19,9 +19,6 @@ module.exports = async (req, res) => {
   if (status === "ditolak") rec.alasan = alasan || null;
   await kvStore.setAbsensi(absensi);
 
-  // Notifikasi ke Discord biar High Command lain (yang buka dari HP lewat
-  // link "Verifikasi Laporan" di notifikasi laporan masuk) tahu laporan ini
-  // sudah diproses, dan siapa yang memprosesnya.
   const users = await kvStore.getUsers();
   const pemilik = users.find((u) => u.id === rec.userId);
   if (pemilik) {

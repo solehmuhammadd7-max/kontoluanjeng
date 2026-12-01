@@ -4,8 +4,6 @@ const { getUserFromReq, sanitizeUser } = require("../../lib/auth");
 const { uploadFotoKeCloudinary } = require("../../lib/cloudinary");
 const { kirimLogsGajiManual, notifyPromosiDiproses } = require("../../lib/discord");
 
-// Batas ukuran foto iklan (data URL base64) — sama kayak batas foto laporan
-// absensi, biar konsisten dan nggak numpuk jadi request raksasa.
 const MAX_FOTO_BYTES = 1.5 * 1024 * 1024;
 const MAX_TEKS_IKLAN = 1000;
 
@@ -23,16 +21,9 @@ module.exports = async (req, res) => {
     return res.json({ users: users.map(sanitizeUser), absensi, periodeMulai, iklan, promosi });
   }
 
-  // ====== Aksi: kelola Iklan (papan iklan foto + teks di Panel Rekap) ======
-  // Numpang di POST /api/admin/rekap — bukan endpoint baru — biar jumlah
-  // serverless function nggak nambah (limit 12 di plan Hobby Vercel).
   if (req.method === "POST") {
     const { tambahIklan, hapusIklan, kirimGajiManual, resetGaji, prosesPromosi } = req.body || {};
 
-    // ====== Aksi: ACC / tolak pengajuan Kenaikan Pangkat ======
-    // Kalau "diterima": pangkat anggota BENERAN dinaikkan ke pangkatTarget
-    // yang tercatat di pengajuan. Kalau "ditolak": anggota boleh ajukan lagi
-    // asal target minggu itu masih terpenuhi (lihat api/me.js).
     if (prosesPromosi) {
       const { id, status, alasan } = prosesPromosi;
       if (!id || !["diterima", "ditolak"].includes(status)) {
@@ -63,11 +54,6 @@ module.exports = async (req, res) => {
       return res.json({ ok: true });
     }
 
-    // ====== Aksi: reset status klaim gaji SEMUA anggota ======
-    // Ngosongin `gajiKlaimMinggu` tiap anggota, jadi mereka bisa klaim gaji
-    // lagi biar pun minggu ini udah pernah klaim. TIDAK menyentuh riwayat
-    // gaji (riwayatGaji) ataupun data absensi — cuma status klaim minggu
-    // berjalan doang yang direset.
     if (resetGaji) {
       const users = await kvStore.getUsers();
       users.forEach((u) => { u.gajiKlaimMinggu = null; });
@@ -75,9 +61,6 @@ module.exports = async (req, res) => {
       return res.json({ ok: true, resetCount: users.length });
     }
 
-    // ====== Aksi: kirim Logs Gaji CUSTOM ke Discord (bonus/koreksi/dll) ======
-    // Semua field diisi bebas oleh High Command — TIDAK mengubah data user
-    // apa pun, cuma nembak log ke Discord (webhook DISCORD_WEBHOOK_GAJI_URL).
     if (kirimGajiManual) {
       const namaPetugas = String(kirimGajiManual.namaPetugas || "").trim().slice(0, 100);
       const pangkat = String(kirimGajiManual.pangkat || "").trim().slice(0, 100);

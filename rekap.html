@@ -6,8 +6,9 @@
 <title>Panel Rekap - Kepolisian Nexotis</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<script src="tema.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
 </head>
@@ -216,7 +217,6 @@
 <script>
   let allUsers = [], allAbsensi = [], allIklan = [], allPromosi = [], currentUserId = null, currentUsername = null, periodeMulai = null;
 
-
   (async function init() {
     const user = await requireAuth();
     if (!user) return;
@@ -228,9 +228,6 @@
     document.getElementById("gm-pangkat-list").innerHTML = PANGKAT_LIST.map((p) => `<option value="${esc(p)}">`).join("");
     await refreshAll();
 
-    // Deep-link dari notifikasi Discord (?tab=laporan) —
-    // biar High Command bisa langsung nyampe ke tab yang relevan dari HP
-    // tanpa perlu klik-klik cari tab-nya manual.
     const tabParam = new URLSearchParams(window.location.search).get("tab");
     if (tabParam && tabs[tabParam]) switchTab(tabParam);
   })();
@@ -265,8 +262,6 @@
   document.getElementById("tab-iklan").addEventListener("click", () => switchTab("iklan"));
   document.getElementById("tab-gaji").addEventListener("click", () => switchTab("gaji"));
 
-  // Export tabel Rekap Anggota (jam kerja + hadir/izin/cuti/alpa) jadi file PDF,
-  // pakai jsPDF + autoTable yang di-load lewat CDN di <head>.
   function downloadRekapPdf() {
     if (!window.jspdf) { alert("Modul PDF belum siap dimuat, coba lagi sebentar."); return; }
     const { jsPDF } = window.jspdf;
@@ -345,7 +340,7 @@
 
   async function tolakLaporan(id) {
     const alasan = prompt("Alasan penolakan (akan ditampilkan ke anggota):", "");
-    if (alasan === null) return; // batal
+    if (alasan === null) return;
     try {
       await api(`/api/admin/laporan/${id}`, { method: "POST", body: JSON.stringify({ status: "ditolak", alasan }) });
       await refreshAll();
@@ -354,7 +349,6 @@
     }
   }
 
-  // ====== Kenaikan Pangkat (5x Arrest Record + 30 jam duty per minggu) ======
   function refreshPromosiPanel() {
     const tbody = document.getElementById("promosi-body");
     const rows = [...allPromosi].sort((a, b) => b.tanggal.localeCompare(a.tanggal));
@@ -392,7 +386,7 @@
 
   async function tolakPromosi(id) {
     const alasan = prompt("Alasan penolakan (akan ditampilkan ke anggota):", "");
-    if (alasan === null) return; // batal
+    if (alasan === null) return;
     try {
       await api("/api/admin/rekap", { method: "POST", body: JSON.stringify({ prosesPromosi: { id, status: "ditolak", alasan } }) });
       await refreshAll();
@@ -405,11 +399,10 @@
     return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   }
 
-
   const selectedUserIds = new Set();
 
   function refreshUsers() {
-    // Buang id yang kepilih tapi anggotanya udah nggak ada lagi di data terbaru.
+
     const validIds = new Set(allUsers.map((u) => u.id));
     Array.from(selectedUserIds).forEach((id) => { if (!validIds.has(id)) selectedUserIds.delete(id); });
 
@@ -574,11 +567,8 @@
     }
   });
 
-  // ====== Iklan (papan iklan foto + teks buat Dashboard) ======
   let iklanFotoDataUrl = null;
 
-  // Kompres foto di browser dulu sebelum dikirim, sama kayak logika di
-  // Dashboard buat foto laporan absensi — biar nggak kena 413 Payload Too Large.
   function compressIklanImage(file, maxDim = 1280, quality = 0.72) {
     return new Promise((resolve, reject) => {
       const objectUrl = URL.createObjectURL(file);
@@ -694,8 +684,6 @@
     }
   }
 
-  // ====== Kirim Gaji Manual (custom, semua field diisi bebas oleh HC) ======
-
   document.getElementById("gm-submit").addEventListener("click", async () => {
     const errorEl = document.getElementById("gm-error");
     errorEl.textContent = "";
@@ -728,6 +716,6 @@
     }
   });
 </script>
-<script src="natal.js?v=3" defer></script>
+<script src="natal.js?v=4" defer></script>
 </body>
 </html>

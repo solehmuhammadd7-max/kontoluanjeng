@@ -1,5 +1,3 @@
-// Daftar anggota (khusus High Command). Akun dibuat otomatis saat orang login
-// lewat Discord, jadi tidak ada lagi "tambah anggota" manual / password.
 const kvStore = require("../../lib/kv");
 const { getUserFromReq, sanitizeUser } = require("../../lib/auth");
 

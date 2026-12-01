@@ -14,22 +14,28 @@ const { hitungRankDuty, JAM_RANK_PERTAMA, TAMBAHAN_JAM_PER_RANK } = require("../
 const { notifyKlaimGaji, notifyPengajuanPromosi } = require("../lib/discord");
 const { jakartaTodayISO } = require("../lib/waktu");
 
-// Batas ukuran avatar (data URL base64). Avatar dikompres dulu di browser
-// (compressAvatarFile di app.js) sebelum dikirim, jadi normalnya jauh di
-// bawah ini — batas ini cuma jaga-jaga biar Redis nggak kebanjiran data.
 const MAX_AVATAR_CHARS = 500 * 1024;
+const MAX_BANNER_CHARS = 160 * 1024;
+const TEMA_PRESET = ["nexotis", "natal", "malam", "biru", "hijau", "custom"];
+const HEX = /^#[0-9a-fA-F]{6}$/;
 
-// Tanggal efektif mulai hitung buat 1 anggota: yang lebih baru antara
-// mulainya periode global (periodeMulai) sama tanggal dia gabung.
+function bersihTema(t) {
+  if (!t || typeof t !== "object") return null;
+  const preset = TEMA_PRESET.includes(t.preset) ? t.preset : "natal";
+  const out = { preset };
+  if (preset === "custom") {
+    ["aksen", "latar", "sisi"].forEach((k) => { if (HEX.test(String(t[k] || ""))) out[k] = String(t[k]).toLowerCase(); });
+  }
+  return out;
+}
+
 function effectiveMulai(periodeMulai, bergabung) {
   if (bergabung && bergabung > periodeMulai) return bergabung;
   return periodeMulai;
 }
 
-// Total jam duty (laporan "hadir" berstatus "diterima") + jumlah hari hadir
-// sejak `mulaiIso` sampai hari ini — dipakai buat Leaderboard dashboard.
 function calcTotalJamHadir(records, mulaiIso) {
-  const todayStr = jakartaTodayISO(); // WIB, bukan UTC server — biar konsisten sama kalender anggota
+  const todayStr = jakartaTodayISO();
   const mulai = mulaiIso || todayStr;
   let totalMinutes = 0;
   const hadirDays = new Set();
@@ -52,9 +58,6 @@ module.exports = async (req, res) => {
   const user = await getUserFromReq(req);
   if (!user) return res.status(401).json({ error: "Belum login." });
 
-  // ====== Aksi: lihat struktur anggota (semua akun approved) ======
-  // Numpang di GET /api/me?view=struktur — bukan endpoint baru — biar
-  // jumlah serverless function tidak nambah (limit 12 di plan Hobby Vercel).
   if (req.method === "GET" && req.query && req.query.view === "struktur") {
     const users = await kvStore.getUsers();
     const members = users
@@ -68,6 +71,10 @@ module.exports = async (req, res) => {
           pangkat: s.pangkat,
           isHighCommand: !!s.isHighCommand,
           avatar: s.avatar || null,
+          banner: s.banner || null,
+          bio: s.bio || "",
+          discordId: s.discordId || "",
+          info: s.info,
         };
       })
       .sort((a, b) => {
@@ -81,19 +88,11 @@ module.exports = async (req, res) => {
     return res.json({ members });
   }
 
-  // ====== Aksi: papan iklan (buat dashboard) ======
-  // Numpang di GET /api/me?view=iklan — dibaca semua anggota yang login,
-  // sedangkan kelola (tambah/hapus) iklannya sendiri khusus High Command
-  // lewat /api/admin/rekap (lihat tab "Iklan" di Panel Rekap).
   if (req.method === "GET" && req.query && req.query.view === "iklan") {
     const iklan = await kvStore.getIklan();
     return res.json({ iklan });
   }
 
-  // ====== Aksi: leaderboard jam duty (buat dashboard) ======
-  // Numpang di GET /api/me?view=leaderboard — dipakai dashboard.html biar
-  // langsung kelihatan tiap kali dibuka/di-refresh. Top 5 berdasarkan total
-  // jam duty terverifikasi di periode berjalan (reset ikut "Reset Semua Duty").
   if (req.method === "GET" && req.query && req.query.view === "leaderboard") {
     const users = await kvStore.getUsers();
     const absensi = await kvStore.getAbsensi();
@@ -113,8 +112,7 @@ module.exports = async (req, res) => {
           avatar: u.avatar || null,
           totalJam: Math.round(totalJam * 10) / 10,
           hadir,
-          // Rank duty bulan berjalan: rank 1 = 30 jam dalam satu minggu,
-          // tiap naik rank targetnya +10 jam. Reset otomatis tiap ganti bulan.
+
           rank: rd.rank,
           rankTargetBerikut: rd.targetJam,
           jamMingguIni: rd.jamMingguIni,
@@ -131,13 +129,8 @@ module.exports = async (req, res) => {
   }
 
   if (req.method === "POST") {
-    const { klaimGaji: mauKlaim, updateProfile, namaKarakter, avatar, bio, ajukanPromosi } = req.body || {};
+    const { klaimGaji: mauKlaim, updateProfile, namaKarakter, avatar, banner, bio, tema, ajukanPromosi } = req.body || {};
 
-    // ====== Aksi: ajukan Kenaikan Pangkat ======
-    // Cuma bisa diajukan kalau target minggu ini (5x arrest + 30 jam duty
-    // yang SUDAH diterima HC) sudah terpenuhi. Pengajuan ini masuk status
-    // "pending" — pangkat BELUM naik sampai di-ACC High Command lewat Panel
-    // Rekap -> tab "Kenaikan Pangkat".
     if (ajukanPromosi) {
       const users = await kvStore.getUsers();
       const target = users.find((u) => u.id === user.id);
@@ -181,7 +174,6 @@ module.exports = async (req, res) => {
       return res.json({ ok: true, request });
     }
 
-    // ====== Aksi: update profil sendiri (nama karakter, bio & foto profil) ======
     if (updateProfile) {
       const users = await kvStore.getUsers();
       const target = users.find((u) => u.id === user.id);
@@ -193,9 +185,25 @@ module.exports = async (req, res) => {
       if (bio !== undefined) {
         target.bio = String(bio).replace(/\r/g, "").replace(/\n{3,}/g, "\n\n").trim().slice(0, 300);
       }
+      if (banner !== undefined) {
+        if (banner === null) {
+          target.banner = null;
+        } else {
+          if (typeof banner !== "string" || !banner.startsWith("data:image/")) {
+            return res.status(400).json({ error: "Format banner tidak valid." });
+          }
+          if (banner.length > MAX_BANNER_CHARS) {
+            return res.status(400).json({ error: "Banner terlalu besar." });
+          }
+          target.banner = banner;
+        }
+      }
+      if (tema !== undefined) {
+        target.tema = tema === null ? null : bersihTema(tema);
+      }
       if (avatar !== undefined) {
         if (avatar === null) {
-          target.avatar = null; // hapus foto profil, balik ke inisial
+          target.avatar = null;
         } else {
           if (typeof avatar !== "string" || !avatar.startsWith("data:image/")) {
             return res.status(400).json({ error: "Format foto profil tidak valid." });
@@ -211,7 +219,6 @@ module.exports = async (req, res) => {
       return res.json({ ok: true, user: sanitizeUser(target) });
     }
 
-    // ====== Aksi: klaim gaji mingguan (flat sesuai pangkat) ======
     if (mauKlaim) {
       const users = await kvStore.getUsers();
       const target = users.find((u) => u.id === user.id);
@@ -245,7 +252,6 @@ module.exports = async (req, res) => {
     return res.status(400).json({ error: "Aksi tidak dikenal." });
   }
 
-  // ====== GET profil + info gaji + progress kenaikan pangkat ======
   const absensiAllUser = (await kvStore.getAbsensi()).filter((a) => a.userId === user.id);
   const sanitized = sanitizeUser(user);
   sanitized.gaji = {

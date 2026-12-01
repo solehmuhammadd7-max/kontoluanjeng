@@ -6,8 +6,9 @@
 <title>Struktur Anggota - Kepolisian Nexotis</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<script src="tema.js"></script>
 </head>
 <body>
   <div id="navbar-mount"></div>
@@ -25,17 +26,24 @@
     <div class="empty" id="struktur-empty" style="display:none">Tidak ada anggota yang cocok dengan pencarian.</div>
   </div>
 
-  <!-- Modal lihat profil anggota lain -->
   <div class="modal-overlay" id="profile-view-modal">
-    <div class="modal-box" style="max-width:340px">
-      <div class="profile-view-avatar" id="pv-avatar"></div>
-      <h2 id="pv-nama" style="margin-bottom:2px">-</h2>
-      <div class="sub" id="pv-username" style="margin-bottom:10px">@username</div>
-      <div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-bottom:16px">
-        <span class="badge rank" id="pv-pangkat">-</span>
-        <span class="badge diterima" id="pv-hc" style="display:none;animation:none">High Command</span>
+    <div class="modal-box pv-box">
+      <div class="pv-cover" id="pv-cover"></div>
+      <div class="pv-body">
+        <div class="profile-view-avatar pv-ava" id="pv-avatar"></div>
+        <h2 id="pv-nama">-</h2>
+        <div class="pv-user" id="pv-username">@username</div>
+        <div class="pv-chips" id="pv-chips"></div>
+        <p class="pv-bio" id="pv-bio"></p>
+        <dl class="rl">
+          <div><dt>Nama role</dt><dd id="pv-role">-</dd></div>
+          <div><dt>Golongan</dt><dd id="pv-gol">-</dd></div>
+        </dl>
+        <div class="pv-act">
+          <a class="btn btn-secondary btn-a" id="pv-dc" target="_blank" rel="noopener" hidden>Buka Discord</a>
+          <button class="btn btn-primary" id="pv-close">Tutup</button>
+        </div>
       </div>
-      <button class="btn btn-secondary" id="pv-close">Tutup</button>
     </div>
   </div>
 
@@ -80,7 +88,6 @@
     }
     emptyEl.style.display = "none";
 
-    // Kelompokkan berdasarkan urutan PANGKAT_LIST (tertinggi -> terendah).
     const groups = new Map();
     PANGKAT_LIST.forEach((p) => groups.set(p, []));
     filtered.forEach((m) => {
@@ -101,7 +108,6 @@
     }
     container.innerHTML = html;
 
-    // Pasang background foto (kalau ada) & click handler per kartu.
     filtered.forEach((m) => {
       const el = document.getElementById(`member-${m.id}`);
       if (!el) return;
@@ -115,28 +121,38 @@
   }
 
   function memberCardHtml(m) {
-    const nama = m.namaKarakter || m.username;
+    const nama = esc(m.namaKarakter || m.username);
     return `
-      <div class="member-card" id="member-${m.id}">
-        <div class="avatar-circle">${initialsOf(m)}</div>
+      <div class="member-card" id="member-${esc(m.id)}">
+        <div class="avatar-circle">${esc(initialsOf(m))}</div>
         <div class="m-name">${nama}</div>
-        <div class="m-username">@${m.username}</div>
+        <div class="m-username">@${esc(m.username)}</div>
+        ${m.isHighCommand ? '<div class="m-hc">High Command</div>' : ""}
       </div>`;
   }
 
   function openProfileView(m) {
     const avatarEl = document.getElementById("pv-avatar");
     if (m.avatar) {
-      avatarEl.style.backgroundImage = `url('${m.avatar}')`;
+      avatarEl.style.backgroundImage = `url('${String(m.avatar).replace(/'/g, "%27")}')`;
       avatarEl.textContent = "";
     } else {
       avatarEl.style.backgroundImage = "";
       avatarEl.textContent = initialsOf(m);
     }
+    const cover = document.getElementById("pv-cover");
+    cover.style.backgroundImage = m.banner ? `url('${String(m.banner).replace(/'/g, "%27")}')` : "";
     document.getElementById("pv-nama").textContent = m.namaKarakter || m.username;
     document.getElementById("pv-username").textContent = `@${m.username}`;
-    document.getElementById("pv-pangkat").textContent = m.pangkat;
-    document.getElementById("pv-hc").style.display = m.isHighCommand ? "inline-block" : "none";
+    document.getElementById("pv-chips").innerHTML = badgeHtml(m.info, ["pangkat"]);
+    const bio = document.getElementById("pv-bio");
+    bio.textContent = m.bio || "Belum menulis bio.";
+    bio.classList.toggle("kosong", !m.bio);
+    document.getElementById("pv-role").textContent = (m.info && m.info.roleNama) || m.pangkat;
+    document.getElementById("pv-gol").textContent = (m.info && m.info.golongan && m.info.golongan.label) || "-";
+    const dc = document.getElementById("pv-dc");
+    if (m.discordId) { dc.href = `https://discord.com/users/${encodeURIComponent(m.discordId)}`; dc.hidden = false; }
+    else dc.hidden = true;
     document.getElementById("profile-view-modal").classList.add("open");
   }
   document.getElementById("pv-close").addEventListener("click", () => {
@@ -149,6 +165,6 @@
     searchDebounce = setTimeout(() => renderStruktur(members), 120);
   });
 </script>
-<script src="natal.js?v=3" defer></script>
+<script src="natal.js?v=4" defer></script>
 </body>
 </html>

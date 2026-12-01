@@ -1,14 +1,3 @@
-// Login & registrasi lewat Discord OAuth2 (satu endpoint, dua aksi, biar
-// jumlah serverless function tidak nambah — limit 12 di Vercel Hobby):
-//   GET /auth/discord           -> (rewrite) ?aksi=discord-start     : lempar ke Discord
-//   GET /auth/discord/callback  -> (rewrite) ?aksi=discord-callback  : Discord balik ke sini
-//
-// Aturan masuk:
-//   1. Harus akun Discord yang BERADA di server (DISCORD_GUILD_ID).
-//   2. Harus punya minimal satu role rank yang terdaftar di lib/pangkat.js.
-// Login pertama = otomatis membuat akun (registrasi). Pangkat & akses High
-// Command selalu disinkronkan dari role Discord tiap kali login.
-
 const crypto = require("crypto");
 const kvStore = require("../lib/kv");
 const { jakartaTodayISO } = require("../lib/waktu");
@@ -19,7 +8,6 @@ const { notifyAnggotaBaru } = require("../lib/discord");
 
 const SESSION_TTL_SEC = 12 * 60 * 60;
 
-// Nama dari Discord bebas karakter apa pun — buang karakter HTML biar aman ditampilkan.
 const bersihNama = (t) => String(t || "").replace(/[<>"'`&]/g, "").replace(/\s+/g, " ").trim().slice(0, 100);
 
 function redirectErr(res, msg) {
@@ -31,7 +19,6 @@ function redirectErr(res, msg) {
 module.exports = async (req, res) => {
   const aksi = req.query && req.query.aksi;
 
-  // ---------- 1) mulai login ----------
   if (aksi === "discord-start") {
     const kurang = dc.envLengkap();
     if (kurang.length) return redirectErr(res, `Konfigurasi server belum lengkap: ${kurang.join(", ")} belum diisi di Vercel.`);
@@ -43,7 +30,6 @@ module.exports = async (req, res) => {
     return res.end();
   }
 
-  // ---------- 2) callback dari Discord ----------
   if (aksi === "discord-callback") {
     const q = req.query || {};
     const stateCookie = req.cookies && req.cookies[dc.STATE_COOKIE];
@@ -82,7 +68,6 @@ module.exports = async (req, res) => {
       return redirectErr(res, "Kamu belum punya role pangkat kepolisian di Discord, jadi belum bisa masuk.");
     }
 
-    // ----- buat / perbarui akun -----
     let user, baru = false;
     try {
       const users = await kvStore.getUsers();
@@ -100,6 +85,8 @@ module.exports = async (req, res) => {
           namaKarakter: bersihNama(namaDc) || profil.username,
           pangkat: rank.nama,
           isHighCommand: rank.hc,
+          hcRole: rank.hcRole,
+          discordNama: bersihNama(profil.global_name || profil.username),
           avatar: avatarDc,
           status: "approved",
           bergabung: jakartaTodayISO(),
@@ -113,8 +100,10 @@ module.exports = async (req, res) => {
         user.username = profil.username;
         user.pangkat = rank.nama;
         user.isHighCommand = rank.hc;
+        user.hcRole = rank.hcRole;
+        user.discordNama = bersihNama(profil.global_name || profil.username);
         user.status = "approved";
-        // Foto custom (data:) milik user nggak ditimpa; foto dari Discord ikut diperbarui.
+
         if (!user.avatar || String(user.avatar).startsWith("https://cdn.discordapp.com/")) user.avatar = avatarDc;
       }
       await kvStore.setUsers(users);
@@ -124,7 +113,7 @@ module.exports = async (req, res) => {
       return redirectErr(res, "Gagal menyimpan akun — cek koneksi Upstash di Environment Variables.");
     }
 
-    if (baru) { try { await notifyAnggotaBaru(user); } catch (e) { /* notif opsional */ } }
+    if (baru) { try { await notifyAnggotaBaru(user); } catch (e) {  } }
 
     res.setHeader("Set-Cookie", [bersihState, sessionCookie(req, user.id, SESSION_TTL_SEC)]);
     res.statusCode = 302;

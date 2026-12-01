@@ -1,10 +1,11 @@
-const CACHE_NAME = "nexotis-shell-v9";
+const CACHE_NAME = "nexotis-shell-v10";
 const SHELL_FILES = [
   "./index.html",
   "./dashboard.html",
   "./rekap.html",
   "./style.css",
-  "./natal.js?v=3",
+  "./natal.js?v=4",
+  "./tema.js",
   "./app.js",
   "./manifest.json",
 ];
@@ -25,11 +26,9 @@ self.addEventListener("activate", (event) => {
   self.clients.claim();
 });
 
-// Data (/api/*) selalu lewat network — jangan cache data absensi/sesi.
-// File shell (html/css/js) fallback ke cache kalau offline.
 self.addEventListener("fetch", (event) => {
   const url = new URL(event.request.url);
-  if (url.pathname.startsWith("/api/")) return; // biarkan lewat network normal
+  if (url.pathname.startsWith("/api/")) return;
 
   event.respondWith(
     fetch(event.request)

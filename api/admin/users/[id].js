@@ -1,10 +1,6 @@
 const kvStore = require("../../../lib/kv");
 const { getUserFromReq, sanitizeUser } = require("../../../lib/auth");
 
-// PATCH  { status: "approved" | "ditolak" } -> buka / blokir akses website
-// DELETE                                      -> hapus akun dari website
-// Pangkat & akses High Command TIDAK diedit di sini: itu ikut role Discord
-// (lib/pangkat.js) dan disinkronkan otomatis setiap kali anggota login.
 module.exports = async (req, res) => {
   try {
     const me = await getUserFromReq(req);
