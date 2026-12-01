@@ -16,12 +16,12 @@ const { jakartaTodayISO } = require("../lib/waktu");
 
 const MAX_AVATAR_CHARS = 500 * 1024;
 const MAX_BANNER_CHARS = 160 * 1024;
-const TEMA_PRESET = ["dinas", "nexotis", "natal", "malam", "biru", "hijau", "custom"];
+const TEMA_PRESET = ["lspd", "nexotis", "natal", "malam", "biru", "hijau", "custom"];
 const HEX = /^#[0-9a-fA-F]{6}$/;
 
 function bersihTema(t) {
   if (!t || typeof t !== "object") return null;
-  const preset = TEMA_PRESET.includes(t.preset) ? t.preset : "dinas";
+  const preset = TEMA_PRESET.includes(t.preset) ? t.preset : "lspd";
   const out = { preset };
   if (preset === "custom") {
     ["aksen", "latar", "sisi"].forEach((k) => { if (HEX.test(String(t[k] || ""))) out[k] = String(t[k]).toLowerCase(); });

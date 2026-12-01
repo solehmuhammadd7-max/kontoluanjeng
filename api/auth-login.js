@@ -56,11 +56,11 @@ module.exports = async (req, res) => {
 
     if (!member) {
       res.setHeader("Set-Cookie", bersihState);
-      return redirectErr(res, "Akun Discord kamu belum bergabung di server Kepolisian Nexotis.");
+      return redirectErr(res, "Akun Discord kamu belum bergabung di server LSPD.");
     }
     if (DEFAULT_ROLE_ID && !(member.roles || []).map(String).includes(DEFAULT_ROLE_ID)) {
       res.setHeader("Set-Cookie", bersihState);
-      return redirectErr(res, "Kamu belum punya role Kepolisian di Discord, jadi belum bisa masuk.");
+      return redirectErr(res, "Kamu belum punya role LSPD di Discord, jadi belum bisa masuk.");
     }
     const rank = rankDariRoles(member.roles);
     if (!rank) {
