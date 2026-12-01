@@ -23,6 +23,7 @@ function bersihTema(t) {
   if (!t || typeof t !== "object") return null;
   const preset = TEMA_PRESET.includes(t.preset) ? t.preset : "lspd";
   const out = { preset };
+  if (t.v === 2) out.v = 2;
   if (preset === "custom") {
     ["aksen", "latar", "sisi"].forEach((k) => { if (HEX.test(String(t[k] || ""))) out[k] = String(t[k]).toLowerCase(); });
   }

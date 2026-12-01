@@ -1,4 +1,4 @@
-const CACHE_NAME = "nexotis-shell-v12";
+const CACHE_NAME = "nexotis-shell-v13";
 const SHELL_FILES = [
   "./index.html",
   "./dashboard.html",

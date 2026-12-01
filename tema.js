@@ -1,7 +1,8 @@
 (function () {
   "use strict";
 
-  var KEY_TEMA = "nexotis-tema";
+  var KEY_TEMA = "nexotis-tema-v2";
+  try { localStorage.removeItem("nexotis-tema"); } catch (e) {}
   var KEY_PREF = "nexotis-pref";
   var BAWAAN = "lspd";
   var root = document.documentElement;
@@ -135,6 +136,7 @@
     return { preset: BAWAAN };
   }
   function simpan(t) {
+    t.v = 2;
     try { localStorage.setItem(KEY_TEMA, JSON.stringify(t)); } catch (e) {}
     terapkan(t);
   }

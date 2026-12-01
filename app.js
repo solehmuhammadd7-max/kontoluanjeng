@@ -242,13 +242,13 @@ function openProfileSettingsModal(user) {
   if (old) old.remove();
 
   const info = user.info || {};
-  const awal = user.tema && user.tema.preset ? user.tema : Tema.baca();
+  const awal = user.tema && user.tema.v === 2 && user.tema.preset ? user.tema : Tema.baca();
   let tema = { preset: awal.preset, aksen: awal.aksen, latar: awal.latar, sisi: awal.sisi };
   const dasar = Tema.PRESET[tema.preset] || Tema.PRESET[Tema.BAWAAN];
   tema.aksen = tema.aksen || dasar.aksen;
   tema.latar = tema.latar || dasar.latar;
   tema.sisi = tema.sisi || dasar.sisi;
-  let avatarBaru, bannerBaru;
+  let avatarBaru, bannerBaru, temaBerubah = false;
   const pref = Tema.pref();
 
   const modal = document.createElement("div");
@@ -405,10 +405,11 @@ function openProfileSettingsModal(user) {
       if (p) { tema.aksen = p.aksen; tema.latar = p.latar; tema.sisi = p.sisi; }
     }
     tema.preset = k;
+    temaBerubah = true;
     tandai(); pratinjau();
   }));
   [["#tm-aksen", "aksen"], ["#tm-latar", "latar"], ["#tm-sisi", "sisi"]].forEach(([s, k]) => {
-    q(s).addEventListener("input", (e) => { tema[k] = e.target.value; tema.preset = "custom"; tandai(); pratinjau(); });
+    q(s).addEventListener("input", (e) => { tema[k] = e.target.value; tema.preset = "custom"; temaBerubah = true; tandai(); pratinjau(); });
   });
   tandai();
 
@@ -425,11 +426,11 @@ function openProfileSettingsModal(user) {
     const body = { updateProfile: true, namaKarakter: nama.value.trim(), bio: bio.value };
     if (avatarBaru !== undefined) body.avatar = avatarBaru;
     if (bannerBaru !== undefined) body.banner = bannerBaru;
-    body.tema = tema.preset === "custom" ? { preset: "custom", aksen: tema.aksen, latar: tema.latar, sisi: tema.sisi } : { preset: tema.preset };
+    if (temaBerubah) body.tema = tema.preset === "custom" ? { preset: "custom", aksen: tema.aksen, latar: tema.latar, sisi: tema.sisi, v: 2 } : { preset: tema.preset, v: 2 };
     btn.disabled = true; btn.textContent = "Menyimpan...";
     try {
       await api("/api/me", { method: "POST", body: JSON.stringify(body) });
-      Tema.simpan(body.tema);
+      if (body.tema) Tema.simpan(body.tema);
       ok.style.display = "block";
       setTimeout(() => window.location.reload(), 600);
     } catch (e) {
@@ -444,7 +445,7 @@ async function requireAuth() {
     const data = await api("/api/me");
     if (Array.isArray(data.pangkatList)) PANGKAT_LIST = data.pangkatList;
     const u = data.user;
-    if (u && u.tema && u.tema.preset && JSON.stringify(u.tema) !== JSON.stringify(Tema.baca())) Tema.simpan(u.tema);
+    if (u && u.tema && u.tema.v === 2 && u.tema.preset && JSON.stringify(u.tema) !== JSON.stringify(Tema.baca())) Tema.simpan(u.tema);
     return u;
   } catch (e) {
     window.location.href = "index.html";
