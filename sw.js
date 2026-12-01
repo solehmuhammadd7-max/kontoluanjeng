@@ -1,10 +1,10 @@
-const CACHE_NAME = "nexotis-shell-v10";
+const CACHE_NAME = "nexotis-shell-v11";
 const SHELL_FILES = [
   "./index.html",
   "./dashboard.html",
   "./rekap.html",
   "./style.css",
-  "./natal.js?v=4",
+  "./natal.js?v=5",
   "./tema.js",
   "./app.js",
   "./manifest.json",
