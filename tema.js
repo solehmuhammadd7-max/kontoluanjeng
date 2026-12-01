@@ -78,7 +78,7 @@
 
   var PRESET = {
     lspd: {
-      nama: "LSPD", aksen: "#1f5fd6", latar: "#e9eef6", sisi: "#0a1f4a",
+      nama: "Style Adli koncet", aksen: "#1f5fd6", latar: "#e9eef6", sisi: "#0a1f4a",
       tangan: {
         "--bg": "#e9eef6", "--card": "#ffffff", "--ink": "#0a1c3d", "--on-ink": "#ffffff",
         "--text": "#18243a", "--muted": "#56647c", "--faint": "#8794ab",
@@ -100,9 +100,9 @@
         "--grid": "#f2e8d2", "--sb-bg": "#2a1712", "--sb-text": "#eadcc3", "--sb-dim": "#a8957c"
       }
     },
-    malam: { nama: "Malam", aksen: "#e0467c", latar: "#16111a", sisi: "#0c070e" },
-    biru: { nama: "Biru Dinas", aksen: "#1d4ed8", latar: "#eef3fb", sisi: "#0f1f3d" },
-    hijau: { nama: "Hijau Lapangan", aksen: "#15803d", latar: "#eff6f0", sisi: "#10281a" }
+    malam: { nama: "Night", aksen: "#e0467c", latar: "#16111a", sisi: "#0c070e" },
+    biru: { nama: "Biru biru janda", aksen: "#1d4ed8", latar: "#eef3fb", sisi: "#0f1f3d" },
+    hijau: { nama: "Hijau jomblo", aksen: "#15803d", latar: "#eff6f0", sisi: "#10281a" }
   };
 
   function valid(h) { return /^#[0-9a-fA-F]{6}$/.test(String(h || "")); }

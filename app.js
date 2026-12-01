@@ -1,4 +1,4 @@
-const LOGO_URL = "https://i.imgur.com/70Deiie.png";
+const LOGO_URL = "https://i.imgur.com/LqH5Ain.png";
 
 const LOGO_FALLBACK_SVG = '<svg class="logo-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z"/><path d="M12 8.2l1.2 2.4 2.6.4-1.9 1.8.5 2.6-2.4-1.3-2.4 1.3.5-2.6-1.9-1.8 2.6-.4z" fill="currentColor" stroke="none"/></svg>';
 const LOGO_SVG = LOGO_URL
@@ -287,24 +287,6 @@ function openProfileSettingsModal(user) {
             <button type="button" class="btn-link" id="ps-avatar-remove">Hapus foto</button>
             <button type="button" class="btn-link" id="ps-banner-remove">Hapus banner</button>
           </div>
-        </div>
-        <input type="file" id="ps-avatar-input" accept="image/*" hidden>
-        <input type="file" id="ps-banner-input" accept="image/*" hidden>
-        <div class="form-group"><label for="ps-nama">Nama karakter</label><input type="text" id="ps-nama" maxlength="100" placeholder="nama karakter kamu"></div>
-        <div class="form-group"><label for="ps-bio">Bio</label><textarea id="ps-bio" maxlength="300" placeholder="cerita singkat tentang karakter kamu" style="min-height:84px"></textarea><div class="counter" id="ps-count">0/300</div></div>
-        <div class="note">Akun Discord: <b>@${esc(user.username)}</b>${user.discordId ? ` &middot; <a class="tautan" href="https://discord.com/users/${esc(user.discordId)}" target="_blank" rel="noopener">buka di Discord</a>` : ""}<br>Bio dan foto akun Discord diubah lewat aplikasi Discord. Bio di sini hanya tampil di website.</div>
-      </div>
-
-      <div class="set-pane" data-pane="tampilan" hidden>
-        <div class="set-judul">Tema warna</div>
-        <div class="tm-grid">${presetBtn}</div>
-        <div class="tm-custom" id="tm-custom" hidden>
-          <label>Aksen<input type="color" id="tm-aksen"></label>
-          <label>Latar<input type="color" id="tm-latar"></label>
-          <label>Sidebar<input type="color" id="tm-sisi"></label>
-        </div>
-        <div class="note">Warna lain (kartu, teks, garis) dihitung otomatis dari tiga warna itu, jadi latar gelap pun tetap terbaca. Tema tersimpan di akunmu dan ikut ke perangkat lain.</div>
-      </div>
 
       <div class="set-pane" data-pane="role" hidden>
         <dl class="rl">
