@@ -1,4 +1,4 @@
-# Setup Login Discord — Kepolisian Nexotis
+# Setup Login Discord — LSPD
 
 ## 1. Discord Developer Portal
 1. https://discord.com/developers/applications → pilih aplikasi kamu (atau New Application).
@@ -62,14 +62,14 @@ Semuanya disinkronkan ulang tiap login (sesi 12 jam).
 ## 6. Pengaturan anggota
 Menu **Pengaturan Profil** di sidebar punya empat tab:
 - **Profil**: nama karakter, foto, banner, bio. Bio dan foto akun Discord tidak bisa diubah dari website, itu lewat aplikasi Discord.
-- **Tampilan**: tema Dinas, Nexotis, Natal, Malam, Biru Dinas, Hijau Lapangan, atau warna sendiri (aksen, latar, sidebar). Tersimpan di akun.
+- **Tampilan**: tema LSPD, Pink, Natal, Malam, Biru Dinas, Hijau Lapangan, atau warna sendiri (aksen, latar, sidebar). Tersimpan di akun.
 - **Role & Badge**: nama role, golongan, status High Command, dan arti tiap badge.
 - **Perangkat**: musik, hitung mundur Tahun Baru, tampilkan detik, lampu dan salju. Tersimpan di perangkat itu saja.
 
 ## 7. File yang biasa diedit
 - `app.js`: `LOGO_URL` (link langsung gambar Imgur, kosong = lencana bawaan), `MARQUEE_TEXT` (teks berjalan).
 - `natal.js`: `CONFIG.target`, `tahun`, `musikUrl` (link YouTube atau mp3), `musikVolume`.
-- `tema.js`: `BAWAAN` adalah tema untuk anggota yang belum memilih (sekarang `dinas`). Tema Natal, Nexotis (pink), Malam, Biru Dinas, dan Hijau Lapangan tetap bisa dipilih di Pengaturan.
+- `tema.js`: `BAWAAN` adalah tema untuk anggota yang belum memilih (sekarang `lspd`, biru). Tema Natal, Pink, Malam, Biru Dinas, dan Hijau Lapangan tetap bisa dipilih di Pengaturan.
 
 ## Catatan keamanan
 - Jangan commit file `.env` (sudah ada di `.gitignore`). Pakai `.env.example` sebagai contoh.

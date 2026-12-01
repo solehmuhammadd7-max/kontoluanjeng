@@ -2,7 +2,7 @@ const LOGO_URL = "https://i.imgur.com/LqH5Ain.png";
 
 const LOGO_FALLBACK_SVG = '<svg class="logo-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z"/><path d="M12 8.2l1.2 2.4 2.6.4-1.9 1.8.5 2.6-2.4-1.3-2.4 1.3.5-2.6-1.9-1.8 2.6-.4z" fill="currentColor" stroke="none"/></svg>';
 const LOGO_SVG = LOGO_URL
-  ? `<img class="logo-img" src="${LOGO_URL}" alt="Logo Kepolisian Nexotis" referrerpolicy="no-referrer" onerror="this.outerHTML=LOGO_FALLBACK_SVG">`
+  ? `<img class="logo-img" src="${LOGO_URL}" alt="Logo LSPD" referrerpolicy="no-referrer" onerror="this.outerHTML=LOGO_FALLBACK_SVG">`
   : LOGO_FALLBACK_SVG;
 
 document.querySelectorAll("[data-logo]").forEach((el) => { el.innerHTML = LOGO_SVG; });
@@ -94,7 +94,7 @@ function effectiveMulai(periodeMulai, bergabung) {
   return periodeMulai;
 }
 
-const MARQUEE_TEXT = "Selamat datang di Website Kepolisian Nexotis roleplaying, Tolong ketika ingin laporan arrest record atau duty, dll.. isi yang benar ya temen-temen..";
+const MARQUEE_TEXT = "Selamat datang di Website LSPD roleplaying, Tolong ketika ingin laporan arrest record atau duty, dll.. isi yang benar ya temen-temen..";
 
 const NAV_ICONS = {
   dashboard: '<path d="M3 3h7v9H3zM14 3h7v5h-7zM14 12h7v9h-7zM3 16h7v5H3z"/>',
@@ -135,7 +135,7 @@ function renderNavbar(activePage, user) {
     <aside class="sidebar" id="sidebar" aria-label="Menu utama">
       <div class="sb-brand">
         <span class="flag">${LOGO_SVG}</span>
-        <div class="sb-brand-text"><b>Kepolisian</b><small>Nexotis Roleplay</small></div>
+        <div class="sb-brand-text"><b>LSPD</b><small>Los Santos PD</small></div>
       </div>
 
       <div class="sb-user">
@@ -161,7 +161,7 @@ function renderNavbar(activePage, user) {
 
     <header class="topbar">
       <button type="button" class="topbar-btn" id="sb-open" aria-label="Buka menu">${navIcon("menu")}</button>
-      <div class="topbar-brand"><span class="flag">${LOGO_SVG}</span><b>Kepolisian Nexotis</b></div>
+      <div class="topbar-brand"><span class="flag">${LOGO_SVG}</span><b>LSPD</b></div>
       <div class="avatar topbar-ava" id="tb-avatar">${user.avatar ? "" : esc(initials)}</div>
     </header>
 

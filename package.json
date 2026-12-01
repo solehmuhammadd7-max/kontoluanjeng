@@ -2,7 +2,7 @@
   "name": "kepolisian-nexotis",
   "version": "1.0.0",
   "private": true,
-  "description": "Absensi Kepolisian Nexotis - login Discord OAuth2 + role, deploy di Vercel",
+  "description": "Absensi LSPD - login Discord OAuth2 + role, deploy di Vercel",
   "dependencies": {
     "@upstash/redis": "^1.34.3"
   }

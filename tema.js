@@ -3,7 +3,7 @@
 
   var KEY_TEMA = "nexotis-tema";
   var KEY_PREF = "nexotis-pref";
-  var BAWAAN = "dinas";
+  var BAWAAN = "lspd";
   var root = document.documentElement;
 
   var NAMA_VAR = [
@@ -76,19 +76,19 @@
   }
 
   var PRESET = {
-    dinas: {
-      nama: "Dinas", aksen: "#c8202f", latar: "#eceff3", sisi: "#0a1a30",
+    lspd: {
+      nama: "LSPD", aksen: "#1f5fd6", latar: "#e9eef6", sisi: "#0a1f4a",
       tangan: {
-        "--bg": "#eceff3", "--card": "#ffffff", "--ink": "#0f1c2e", "--on-ink": "#ffffff",
-        "--text": "#1c2736", "--muted": "#586577", "--faint": "#8a96a6",
-        "--border": "#d3d9e1", "--border-strong": "#0f1c2e",
-        "--red": "#c8202f", "--red-light": "#ef6a75", "--rose-deep": "#9c1521", "--on-red": "#ffffff",
-        "--pink-soft": "#e9edf2", "--paper": "#f6f8fa", "--tint": "#e6eaf0", "--tint-2": "#cfd6e0",
-        "--line-strong": "#b7c0cc", "--grid": "#eceff3",
-        "--sb-bg": "#0a1a30", "--sb-text": "#cdd6e3", "--sb-dim": "#7f8da3", "--sb-strong": "#ffffff"
+        "--bg": "#e9eef6", "--card": "#ffffff", "--ink": "#0a1c3d", "--on-ink": "#ffffff",
+        "--text": "#18243a", "--muted": "#56647c", "--faint": "#8794ab",
+        "--border": "#cfd8e6", "--border-strong": "#0a1c3d",
+        "--red": "#1f5fd6", "--red-light": "#6f9bf0", "--rose-deep": "#1646a8", "--on-red": "#ffffff",
+        "--pink-soft": "#e3ebf8", "--paper": "#f4f7fc", "--tint": "#e1e8f4", "--tint-2": "#c6d3ea",
+        "--line-strong": "#aebbd3", "--grid": "#e9eef6",
+        "--sb-bg": "#0a1f4a", "--sb-text": "#c9d5ec", "--sb-dim": "#7d8fb3", "--sb-strong": "#ffffff"
       }
     },
-    nexotis: { nama: "Nexotis", aksen: "#e0467c", latar: "#fff1f6", sisi: "#2b1220", tangan: {} },
+    nexotis: { nama: "Pink", aksen: "#e0467c", latar: "#fff1f6", sisi: "#2b1220", tangan: {} },
     natal: {
       nama: "Natal", aksen: "#b3262e", latar: "#fbf4e6", sisi: "#2a1712",
       tangan: {
