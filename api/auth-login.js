@@ -95,7 +95,7 @@ module.exports = async (req, res) => {
       } else {
         if (user.status === "ditolak") {
           res.setHeader("Set-Cookie", bersihState);
-          return redirectErr(res, "Akun kamu diblokir High Command. Hubungi Perwira Tinggi.");
+          return redirectErr(res, "Akun kamu diblokir High Command. Hubungi High Command.");
         }
         user.username = profil.username;
         user.pangkat = rank.nama;

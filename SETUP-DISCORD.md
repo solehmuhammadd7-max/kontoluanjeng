@@ -21,7 +21,7 @@ Daftar `RANKS` diurutkan dari pangkat tertinggi (atas) ke terendah (bawah). Kala
 | `nama` | nama pangkat yang tampil di website, juga nama role |
 | `roleId` | ID role Discord pangkat itu (string 17-20 digit). Kosong = dilewati |
 | `gaji` | gaji mingguan flat |
-| `gol` | golongan untuk badge: `pati`, `pamen`, `pama`, `detektif`, `bintara`, `tamtama` |
+| `gol` | golongan untuk badge: `high`, `command`, `supervisor`, `detektif`, `officer` |
 | `hc` | `true` = otomatis High Command |
 
 - `DEFAULT_ROLE_ID`: role dasar yang wajib dimiliki semua anggota. Tanpa role ini login ditolak.
